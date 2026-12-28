@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSVT Halo · Caso · Koru Studio</title>
+<style>
+:root{
+  --ink:#f2f1ee;--ink-2:#b9b7b2;--ink-3:#8b8985;--paper:#0b0b0b;--paper-2:#151515;--rule:rgba(255,255,255,.14);
+  --accent:#e75b12;
+  --font:"Alte Haas Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
+header.hero{padding:72px 0 40px;border-bottom:1px solid var(--rule);}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:18px;flex-wrap:wrap;}
+.kicker b{color:var(--accent);font-weight:500;}
+h1{font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.035em;font-weight:700;margin:28px 0 22px;}
+.lead{font-size:clamp(20px,2.1vw,26px);line-height:1.35;max-width:880px;margin:0 0 40px;letter-spacing:-.01em;}
+.registro{border-top:1px solid var(--rule);}
+.registro div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:12px 0;border-bottom:1px solid var(--rule);}
+.registro dt{font:500 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);}
+.registro dd{margin:0;}
+.registro dl{margin:0;}
+.hero-img{margin:44px 0 0;}
+figure{margin:0;}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;max-width:880px;}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;}
+nav.toc a{font:500 12px/1 var(--mono);text-decoration:none;color:var(--ink-2);padding:8px 10px;white-space:nowrap;border-radius:2px;}
+nav.toc a:hover{color:var(--ink);background:var(--paper-2);}
+section{padding:72px 0;border-bottom:1px solid var(--rule);}
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:40px;}
+.sec-label{font:500 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);position:sticky;top:72px;align-self:start;}
+.sec-label span{display:block;color:var(--accent);font-size:14px;margin-bottom:6px;}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 22px;font-weight:700;}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:700;letter-spacing:-.005em;}
+p{margin:0 0 16px;max-width:780px;}
+.body-2{color:var(--ink-2);}
+.pend{font:500 12px/1.4 var(--mono);color:var(--accent);border:1px solid var(--accent);padding:2px 6px;border-radius:2px;white-space:nowrap;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px;}
+.cards>div{background:var(--paper);padding:22px 22px 20px;}
+.cards p{font-size:15.5px;color:var(--ink-2);margin:0;}
+.cards p+p{margin-top:8px;}
+.cards .why{color:var(--ink);}
+.cards .why b{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:6px;}
+.mod{display:grid;grid-template-columns:5fr 7fr;gap:32px;padding:34px 0;border-top:1px solid var(--rule);}
+.mod:first-of-type{border-top:none;padding-top:0;}
+.io{border-top:1px solid var(--rule);margin-top:14px;}
+.io div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px;}
+.io dt{font:500 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);}
+.io dd{margin:0;color:var(--ink-2);}
+.io dl{margin:0;}
+.open{display:inline-block;margin-top:14px;font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);padding:10px 14px;}
+.open:hover{background:var(--ink);color:var(--paper);}
+.flow{margin:30px 0 6px;border:1px solid var(--rule);padding:26px;background:var(--paper-2);}
+.flow svg{display:block;width:100%;height:auto;}
+.tok{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0;}
+.tok div{background:var(--paper);padding:16px;}
+.tok i{display:block;height:64px;margin-bottom:12px;border:1px solid var(--rule);}
+.tok code{font:12px/1.4 var(--mono);color:var(--ink);display:block;}
+.tok small{font:11px/1.4 var(--mono);color:var(--ink-3);}
+.halo-bar{height:10px;margin:8px 0 22px;background:linear-gradient(90deg,#a99cff,#7cc6ff,#7ef0c4,#efe48c,#ffb48f,#ff94d2);}
+.table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:15px;}
+.table th,.table td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);}
+.table th{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500;}
+.table td{color:var(--ink-2);}
+.table td:first-child{color:var(--ink);}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule);max-width:860px;}
+.list li{padding:11px 0;border-bottom:1px solid var(--rule);color:var(--ink-2);display:grid;grid-template-columns:34px 1fr;gap:8px;}
+.list li b{color:var(--ink);font-weight:700;}
+.list li>span:first-child{font:500 12px/1.9 var(--mono);color:var(--ink-3);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;}
+footer{padding:48px 0 80px;color:var(--ink-3);font-size:13px;}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.logo{width:34px;height:34px;color:#fff;}
+@media (max-width:900px){
+  .wrap{padding:0 22px;}
+  .sec,.mod,.grid2{grid-template-columns:1fr;gap:18px;}
+  .sec-label{position:static;}
+  .registro div{grid-template-columns:1fr;gap:2px;}
+  .cards{grid-template-columns:1fr;}
+  .tok{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="kicker"><span>Koru Studio</span><span>Caso 2026</span><span>Herramienta propia</span><b>v0.15 · beta</b></div>
+  <h1>KSVT Halo</h1>
+  <p class="lead">Una sola herramienta de escritorio, que funciona sin conexión, para diseñar piezas para redes, animarlas, aligerarlas y estudiar sus efectos. Reúne cuatro módulos: Designer, Compresor, GIF Maker y Logic.</p>
+  <dl class="registro">
+   <div><dt>Rol</dt><dd>Dirección de producto, dirección de arte, UX/UI y sistema de diseño</dd></div>
+   <div><dt>Código</dt><dd>Escrito por Claude (Anthropic) a partir de mi dirección, mis bocetos y mi revisión en cada versión</dd></div>
+   <div><dt>Contexto</dt><dd>Proyecto propio de Koru Studio, dentro de la suite KSVT (Koru Studio Visual Tools)</dd></div>
+   <div><dt>Año</dt><dd>2026. GIF Maker y Compresor existían como herramientas sueltas desde septiembre; Halo v0.15 se publicó en diciembre</dd></div>
+   <div><dt>Tecnología</dt><dd>HTML, CSS y JavaScript en un solo archivo. Sin servidor, sin cuentas, sin dependencias en red</dd></div>
+   <div><dt>Dependencias</dt><dd>gif.js (Johan Nordberg, MIT), tipografías libres para las capas de texto (OFL y Apache), íconos derivados de Lucide (ISC)</dd></div>
+  </dl>
+  <figure class="hero-img">
+   <img loading="lazy" decoding="async" src="captura-1.jpg" alt="KSVT Halo abierto en Designer: panel de capas a la izquierda, un lienzo 4:5 con la receta Carta riso al centro y los ajustes de la capa a la derecha" width="1440" height="900">
+   <figcaption>Designer con una receta aplicada sobre una imagen de prueba. Todas las capturas de este caso usan imágenes generadas para la prueba, sin material de clientes.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Secciones"><div class="wrap">
+ <a href="#contexto">01 Contexto</a><a href="#para-quien">02 Para quién</a><a href="#decision">03 La decisión central</a><a href="#decisiones">04 Decisiones</a><a href="#modulos">05 Módulos</a><a href="#sistema">06 Sistema</a><a href="#alcance">07 Alcance</a><a href="#sigue">08 Qué sigue</a>
+</div></nav>
+
+<main>
+
+<section id="contexto"><div class="wrap sec">
+ <div class="sec-label"><span>01</span>Contexto</div>
+ <div>
+  <h2>Tareas que repetía a mano</h2>
+  <p>Mi trabajo diario mezcla ilustración, piezas para redes, sitios y sistemas de marca. Alrededor de esas entregas había tareas pequeñas que se repetían en casi todos los proyectos.</p>
+  <ul class="list">
+   <li><span>a</span><span><b>Animar una secuencia.</b> Convertir varias imágenes en un GIF con transiciones y tiempos controlados, también a 1920 × 1080, sin que el archivo se volviera inmanejable.</span></li>
+   <li><span>b</span><span><b>Aligerar imágenes.</b> Comprimir lotes para web o redes. Los servicios en línea que usaba como referencia obligan a subir el material a un servidor ajeno.</span></li>
+   <li><span>c</span><span><b>Componer piezas para redes.</b> Cargar imágenes, ordenarlas, aplicar efectos de deconstrucción, enmascarar, agregar texto y franjas, y exportar en los formatos de Instagram, Facebook y LinkedIn.</span></li>
+   <li><span>d</span><span><b>Explicar un ajuste visual.</b> Cuando un efecto se veía crudo, describirlo con palabras para corregirlo era lento e impreciso.</span></li>
+  </ul>
+  <p style="margin-top:22px">Empecé a resolverlas como herramientas propias de un solo archivo HTML, con una regla común: entra material, sale un archivo, y nada sale del navegador. Primero fueron GIF Maker y el Compresor, cada uno en su repositorio. Después vino una herramienta de collage experimental, que terminó siendo Designer, y un módulo para estudiar sus efectos, que es Logic.</p>
+ </div>
+</div></section>
+
+<section id="para-quien"><div class="wrap sec">
+ <div class="sec-label"><span>02</span>Para quién y para qué</div>
+ <div>
+  <h2>Primero para mí, pensada para otros diseñadores</h2>
+  <div class="cards">
+   <div><h3>Uso propio</h3><p>Producir piezas y entregables rápido dentro de mi flujo de Koru Studio, sin instalar nada ni depender de una cuenta. La uso también como banco de pruebas de mi sistema de diseño KSVT.</p></div>
+   <div><h3>Uso con clientes y estudios</h3><p>Hoy mis clientes son sobre todo otros estudios y artistas. Halo está pensada para el trabajo de un estudio: el material del cliente nunca sale del equipo y el archivo sigue funcionando sin conexión.</p></div>
+   <div><h3>Diseñadores que experimentan con collage</h3><p>Designer se pensó también para cualquier persona que quiera experimentar con collage y efectos de imagen sin un programa pesado.</p></div>
+   <div><h3>Conversar ajustes con IA</h3><p>Logic convierte un ajuste visual en una hoja de imagen y una ficha de texto con valores exactos, para corregir efectos con Claude sin depender de descripciones.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="decision"><div class="wrap sec">
+ <div class="sec-label"><span>03</span>La decisión central</div>
+ <div>
+  <h2>Una herramienta y no cuatro</h2>
+  <p>Al principio cada herramienta vivía en su propio archivo y su propio repositorio, y el sistema de diseño era lo único compartido. Esa arquitectura servía mientras las herramientas no se hablaban entre sí. Con Designer y Logic eso cambió por tres razones.</p>
+  <ul class="list">
+   <li><span>1</span><span><b>Logic necesita a Designer como motor.</b> Logic no reimplementa ningún efecto: carga una copia exacta de Designer en un marco invisible y usa su código. Así lo que se estudia en Logic es exactamente lo que hace Designer, y no una imitación que se desfasa con cada versión. Además lee la capa elegida en Designer y le devuelve la configuración afinada.</span></li>
+   <li><span>2</span><span><b>Las tareas eran un solo recorrido.</b> Diseñar, animar y aligerar se hacían en ese orden con el mismo material. Separadas, cada paso obligaba a exportar, buscar el archivo y volver a cargarlo. Juntas, Designer entrega sus lienzos a GIF Maker y al Compresor con un botón.</span></li>
+   <li><span>3</span><span><b>Una sola apariencia, sin deriva.</b> GIF Maker ya estaba registrado como desalineado con la versión 1.1 del sistema. Reconstruir el Compresor y GIF Maker dentro de Halo los puso bajo la misma hoja de estilos que Designer.</span></li>
+  </ul>
+  <p style="margin-top:22px">Para que la unión no costara independencia, cada módulo se conservó como un documento propio montado en un armazón común con un selector arriba al centro. En la versión que acompaña este caso, los cuatro viajan dentro de un solo archivo HTML, y la dirección <code>#ver=</code> abre directo en cualquiera de ellos.</p>
+  <div class="flow" role="img" aria-label="Diagrama: Designer entrega lienzos a GIF Maker y al Compresor; Logic usa a Designer como motor, lee su capa elegida y le devuelve la configuración">
+   <svg viewBox="0 0 960 300" fill="none" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2f1ee"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e75b12"/></marker></defs>
+    <rect x="20" y="105" width="220" height="90" fill="#0b0b0b" stroke="#f2f1ee"/>
+    <text x="130" y="146" fill="#f2f1ee" font-size="19" font-weight="700" text-anchor="middle">Logic</text>
+    <text x="130" y="172" fill="#8b8985" font-size="12.5" text-anchor="middle">estudiar efectos · ficha</text>
+    <rect x="360" y="105" width="240" height="90" fill="#0b0b0b" stroke="#e75b12" stroke-width="1.5"/>
+    <text x="480" y="146" fill="#f2f1ee" font-size="22" font-weight="700" text-anchor="middle">Designer</text>
+    <text x="480" y="172" fill="#8b8985" font-size="13" text-anchor="middle">componer · efectos · exportar</text>
+    <rect x="720" y="20" width="220" height="80" fill="#0b0b0b" stroke="#f2f1ee"/>
+    <text x="830" y="57" fill="#f2f1ee" font-size="19" font-weight="700" text-anchor="middle">GIF Maker</text>
+    <text x="830" y="80" fill="#8b8985" font-size="12.5" text-anchor="middle">secuencia → GIF</text>
+    <rect x="720" y="200" width="220" height="80" fill="#0b0b0b" stroke="#f2f1ee"/>
+    <text x="830" y="237" fill="#f2f1ee" font-size="19" font-weight="700" text-anchor="middle">Compresor</text>
+    <text x="830" y="260" fill="#8b8985" font-size="12.5" text-anchor="middle">lote → JPEG, WebP, PNG, ZIP</text>
+    <path d="M600 135 H650 V60 H714" stroke="#f2f1ee" stroke-width="1.3" marker-end="url(#ar)"/>
+    <text x="660" y="125" fill="#b9b7b2" font-size="12">Llevar a GIF Maker</text>
+    <path d="M600 165 H650 V240 H714" stroke="#f2f1ee" stroke-width="1.3" marker-end="url(#ar)"/>
+    <text x="660" y="186" fill="#b9b7b2" font-size="12">Aligerar en Compresor</text>
+    <path d="M356 130 H246" stroke="#e75b12" stroke-width="1.3" marker-end="url(#ao)"/>
+    <text x="300" y="121" fill="#e75b12" font-size="12" text-anchor="middle">sirve de motor</text>
+    <path d="M246 172 H356" stroke="#f2f1ee" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ar)" marker-start="url(#ar)"/>
+    <text x="300" y="194" fill="#b9b7b2" font-size="12" text-anchor="middle">capa elegida · ajustes</text>
+   </svg>
+  </div>
+ </div>
+</div></section>
+
+<section id="decisiones"><div class="wrap sec">
+ <div class="sec-label"><span>04</span>Decisiones de producto y diseño</div>
+ <div>
+  <h2>Cada decisión con su porqué</h2>
+  <div class="cards">
+   <div><h3>Un archivo, cero red</h3><p>Todo el CSS, el JavaScript y las librerías viven dentro del HTML.</p><p class="why"><b>Por qué</b>Es la propuesta de valor: una herramienta que se guarda en una carpeta y sigue funcionando en tres años, y que nunca sube el material de un cliente a un servidor ajeno.</p></div>
+   <div><h3>Entra material, sale un archivo</h3><p>Cada módulo termina en una descarga: PNG, JPG, PDF, SVG, PSD o ZIP en Designer; un lote en el Compresor; un GIF; una hoja y una ficha en Logic.</p><p class="why"><b>Por qué</b>Es el contrato que filtra si una idea es producto KSVT. Si no hay un archivo al final, se replantea.</p></div>
+   <div><h3>Logic usa el motor real</h3><p>Logic no copia efectos: monta Designer en un marco invisible y llama a su código.</p><p class="why"><b>Por qué</b>Lo que se estudia tiene que ser exactamente lo que se va a usar. Una copia se desfasa en la siguiente versión.</p></div>
+   <div><h3>Puentes desde Exportar</h3><p>Debajo de la acción de exportar viven «Llevar a GIF Maker» y «Aligerar en Compresor». Solo aparecen dentro de la suite.</p><p class="why"><b>Por qué</b>Exportar es el momento en que el trabajo sale; ahí es donde la persona decide si lo anima o lo aligera.</p></div>
+   <div><h3>Piel Halo</h3><p>Negro frío en lugar de gris cálido, acción principal blanca y color solo en halos de neón suave que se mueven despacio donde hay algo activo o por hacer.</p><p class="why"><b>Por qué</b>Pedí una interfaz más oscura, mínima y de movimiento fluido. El color dejó de decorar y pasó a señalar.</p></div>
+   <div><h3>Sin barra superior</h3><p>La marca va arriba a la izquierda, el selector de módulos centrado sobre el lienzo y la ayuda a su lado.</p><p class="why"><b>Por qué</b>Sale de mi boceto: el lienzo como marco de cine. El sistema ya había retirado las barras de estado porque ocupan altura para datos de consulta puntual.</p></div>
+   <div><h3>Voz de resultado</h3><p>Las etiquetas nombran consecuencias: «Cubrir — recorta los bordes», «El cambio tarda», «Nada sale de tu equipo». Unidades humanas: segundos y porcentajes.</p><p class="why"><b>Por qué</b>Quien diseña no tiene por qué conocer el mecanismo. Si hay que hacer una división mental, la unidad está mal elegida.</p></div>
+   <div><h3>Nunca peor que el original</h3><p>Si comprimir no mejora una imagen, el Compresor devuelve la original con una nota. Un comparador con corte deslizable muestra original y resultado.</p><p class="why"><b>Por qué</b>Una herramienta de compresión que entrega un archivo más pesado rompe la confianza en todo el lote.</p></div>
+   <div><h3>Respaldo automático</h3><p>Designer guarda el trabajo en el navegador y la tarjeta inicial ofrece recuperar el último.</p><p class="why"><b>Por qué</b>Una actualización borró un diseño en curso porque el estado vivía solo en memoria. Es una excepción a la regla «sin almacenamiento» del sistema que aún falta escribir.</p></div>
+   <div><h3>Todo arrastre tiene botón</h3><p>Reordenar, cargar y mover tienen alternativa por botón o teclado; las pestañas se recorren con flechas.</p><p class="why"><b>Por qué</b>Arrastrar es cómodo e impreciso, y la herramienta tiene que poder usarse con teclado.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="modulos"><div class="wrap sec">
+ <div class="sec-label"><span>05</span>Funcionamiento de cada módulo</div>
+ <div>
+  <h2>Qué entra, qué sale y cómo se conectan</h2>
+
+  <div class="mod">
+   <div>
+    <h3>Designer</h3>
+    <p class="body-2">El módulo central. Compone piezas por capas en uno o varios lienzos, con efectos de deconstrucción de imagen, recetas y generativos.</p>
+    <dl class="io">
+     <div><dt>Entra</dt><dd>Imágenes por arrastre, selector o Ctrl+V; texto; formas y planos de color; proyectos .ksvt.json</dd></div>
+     <div><dt>Hace</dt><dd>Lienzos en Instagram 4:5, Historia 9:16, Cuadrado 1:1, LinkedIn 1,91:1 y Portada de Facebook. Capas, máscara pintada, 37 efectos, 21 recetas y 8 generativos, contados en el código de v0.15</dd></div>
+     <div><dt>Sale</dt><dd>PNG, JPG, PDF, SVG, PSD por capas o ZIP, por lienzo o capa sola; proyecto .ksvt.json</dd></div>
+     <div><dt>Conecta</dt><dd>Entrega sus lienzos a GIF Maker y al Compresor. Sirve de motor a Logic</dd></div>
+    </dl>
+    <a class="open" href="versiones/ksvt-halo.html#ver=designer">Abrir Designer</a>
+   </div>
+   <figure><img loading="lazy" decoding="async" src="captura-2.jpg" alt="Designer con dos lienzos y los puentes Animar 2 lienzos en GIF Maker y Aligerar 2 lienzos en Compresor bajo Exportar" width="1440" height="900" loading="lazy"><figcaption>Con dos lienzos, los puentes cambian a «Animar 2 lienzos en GIF Maker» y «Aligerar 2 lienzos en Compresor».</figcaption></figure>
+  </div>
+
+  <div class="mod">
+   <div>
+    <h3>GIF Maker</h3>
+    <p class="body-2">Convierte una secuencia de imágenes en un GIF animado con transiciones y tiempo por imagen.</p>
+    <dl class="io">
+     <div><dt>Entra</dt><dd>Imágenes por arrastre o selector, un enlace como camino secundario, o los lienzos de Designer en orden</dd></div>
+     <div><dt>Hace</dt><dd>Tamaño y proporción del lienzo, encuadre, tiempo general con excepciones por imagen, transición (corte, fundido cruzado, cortina), tamaño de salida y número de colores</dd></div>
+     <div><dt>Sale</dt><dd>Un archivo GIF</dd></div>
+     <div><dt>Conecta</dt><dd>Recibe de Designer y ajusta el GIF a la medida de los lienzos</dd></div>
+    </dl>
+    <a class="open" href="versiones/ksvt-halo.html#ver=gif-maker">Abrir GIF Maker</a>
+   </div>
+   <figure><img loading="lazy" decoding="async" src="captura-3.jpg" alt="GIF Maker con dos lienzos recibidos desde Designer y el aviso Llegaron 2 lienzos desde Designer, en orden" width="1440" height="900" loading="lazy"><figcaption>Los lienzos llegan desde Designer en orden, y el lienzo del GIF toma su proporción 4:5.</figcaption></figure>
+  </div>
+
+  <div class="mod">
+   <div>
+    <h3>Compresor</h3>
+    <p class="body-2">Aligera lotes de imágenes en el propio equipo.</p>
+    <dl class="io">
+     <div><dt>Entra</dt><dd>JPEG, PNG, WebP o GIF por arrastre o selector, o los lienzos de Designer como PNG a 1×</dd></div>
+     <div><dt>Hace</dt><dd>Formato de salida, calidad, lado más largo máximo (4096, 2560, 1920, 1080), comparador original contra resultado</dd></div>
+     <div><dt>Sale</dt><dd>JPEG, WebP o PNG indexado, uno por uno o todos en un ZIP</dd></div>
+     <div><dt>Conecta</dt><dd>Recibe de Designer</dd></div>
+    </dl>
+    <a class="open" href="versiones/ksvt-halo.html#ver=compresor">Abrir Compresor</a>
+   </div>
+   <figure><img loading="lazy" decoding="async" src="captura-4.jpg" alt="Compresor con dos imágenes recibidas desde Designer, comprimidas a JPEG con su reducción por fila" width="1440" height="900" loading="lazy"><figcaption>Prueba con imágenes sintéticas. Las reducciones que se ven dependen de esas imágenes y no son un resultado medido del producto.</figcaption></figure>
+  </div>
+
+  <div class="mod">
+   <div>
+    <h3>Logic <span class="pend">beta</span></h3>
+    <p class="body-2">Estudia un efecto, una receta o un generativo sobre una imagen propia: la cadena de pasos y una fila de variaciones por parámetro.</p>
+    <dl class="io">
+     <div><dt>Entra</dt><dd>Una imagen propia, una muestra generada o la capa elegida en Designer</dd></div>
+     <div><dt>Hace</dt><dd>Muestra la cadena del original al resultado y variaciones de un solo parámetro a la vez. Se marca ★ lo que funciona y ✕ lo que se ve crudo, con notas. 12 de 62 elementos tienen explicación extendida</dd></div>
+     <div><dt>Sale</dt><dd>Una hoja PNG y una ficha de texto con valores exactos para Claude; o la configuración aplicada de vuelta a la capa de Designer</dd></div>
+     <div><dt>Conecta</dt><dd>Usa a Designer como motor, lee su capa elegida y le devuelve los ajustes. Ctrl Z en Designer lo deshace</dd></div>
+    </dl>
+    <a class="open" href="versiones/ksvt-halo.html#ver=logic">Abrir Logic</a>
+   </div>
+   <figure><img loading="lazy" decoding="async" src="captura-5.jpg" alt="Logic estudiando la receta Neón de líneas sobre la capa de Designer: imagen grande, cadena de pasos y variaciones por parámetro" width="1440" height="900" loading="lazy"><figcaption>Logic toma la capa elegida en Designer y muestra la receta paso a paso.</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section id="sistema"><div class="wrap sec">
+ <div class="sec-label"><span>06</span>Sistema de diseño</div>
+ <div>
+  <h2>KSVT, con la piel Halo</h2>
+  <p>Halo hereda la arquitectura de KSVT: primitivas que ningún componente consume directo y tokens semánticos que nombran el rol. La piel Halo cambia los valores semánticos y conserva la estructura, los estados y la voz.</p>
+  <div class="halo-bar" aria-hidden="true"></div>
+  <div class="tok">
+   <div><i style="background:#0a0b0d"></i><code>--app-bg</code><small>#0a0b0d · fondo</small></div>
+   <div><i style="background:#15161a"></i><code>--surface-panel</code><small>#15161a · paneles</small></div>
+   <div><i style="background:#9aa8ff"></i><code>--accent</code><small>#9aa8ff · activo y foco</small></div>
+   <div><i style="background:#eef0f4"></i><code>--accent-fill</code><small>#eef0f4 · acción principal</small></div>
+  </div>
+  <table class="table">
+   <thead><tr><th>Capa</th><th>Qué define en Halo</th></tr></thead>
+   <tbody>
+    <tr><td>Tokens</td><td>Dos capas, primitivas y semánticas. Seis tonos de halo (lila, cielo, menta, limón, durazno, rosa) y un degradado cónico que gira. Las primitivas de KSVT 1.1 siguen declaradas.</td></tr>
+    <tr><td>Tipografía</td><td>Familia del sistema, sin fuentes por red. Cuatro tamaños de interfaz: 14, 13, 12,5 y 11,5 px. Números tabulares en todo dato.</td></tr>
+    <tr><td>Color</td><td>Negro frío por superficies: cuanto más hundido, más oscuro. Acento lila frío #9aa8ff para lo activo, el foco y las guías. La acción de entrega es blanca. El naranja de Koru queda como durazno dentro del halo.</td></tr>
+    <tr><td>Forma</td><td>Radios de 10, 12, 16 y 22 px y píldora para lo que flota y para la entrega. Paneles y lienzo como un solo marco. Bordes de 1 px casi invisibles.</td></tr>
+    <tr><td>Movimiento</td><td>Un resorte sin rebote, cubic-bezier(.22, 1, .36, 1). Color en 220 ms, aparición en 320 ms. Halos que giran despacio solo en lo elegido. Todo se apaga con «reducir movimiento».</td></tr>
+   </tbody>
+  </table>
+  <p style="margin-top:20px">El sistema completo, por niveles y con la hoja de estilos real de Halo, está en <a href="versiones/sistema-atomico.html">versiones/sistema-atomico.html</a>: <a href="versiones/sistema-atomico.html#n0">tokens</a>, <a href="versiones/sistema-atomico.html#n1">átomos</a>, <a href="versiones/sistema-atomico.html#n2">moléculas</a>, <a href="versiones/sistema-atomico.html#n3">organismos</a> y <a href="versiones/sistema-atomico.html#n4">plantillas</a>.</p>
+ </div>
+</div></section>
+
+<section id="alcance"><div class="wrap sec">
+ <div class="sec-label"><span>07</span>Alcance</div>
+ <div>
+  <h2>Qué funciona, qué no y dónde están los límites</h2>
+  <div class="grid2">
+   <div>
+    <h3>Funciona de verdad</h3>
+    <ul class="list">
+     <li><span>—</span><span>Los cuatro módulos procesan archivos reales en el navegador, sin conexión.</span></li>
+     <li><span>—</span><span>Exportación de Designer en PNG, JPG, PDF, SVG, PSD por capas y ZIP.</span></li>
+     <li><span>—</span><span>Compresión real en JPEG, WebP y PNG indexado, con lote en ZIP.</span></li>
+     <li><span>—</span><span>Codificación real de GIF.</span></li>
+     <li><span>—</span><span>Puentes de Designer a GIF Maker y al Compresor, y de Logic a Designer.</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>No es una integración</h3>
+    <ul class="list">
+     <li><span>—</span><span>Logic no se conecta con Claude. Prepara una hoja y una ficha que la persona sube y pega en el chat.</span></li>
+     <li><span>—</span><span>Nada en Halo es una maqueta: no hay datos simulados ni pantallas de demostración.</span></li>
+    </ul>
+   </div>
+  </div>
+  <h3 style="margin-top:36px">Límites conocidos</h3>
+  <ul class="list">
+   <li><span>1</span><span>Solo escritorio: la interfaz pide al menos 1080 px de ancho. No hay versión para tableta ni teléfono.</span></li>
+   <li><span>2</span><span>Solo modo oscuro, por decisión del sistema.</span></li>
+   <li><span>3</span><span>En PSD, SVG y PDF las capas con efectos salen como imagen; solo las capas simples (texto, formas) salen como vector.</span></li>
+   <li><span>4</span><span>Logic está en beta. Solo 12 de sus 62 efectos, recetas y generativos tienen explicación extendida.</span></li>
+   <li><span>5</span><span>El enlace como entrada de GIF Maker necesita conexión y que el sitio de origen permita usar la imagen.</span></li>
+   <li><span>6</span><span>La piel Halo no está escrita todavía en el documento del sistema KSVT (que va en la 1.2, variante Refugio). Su hoja de estilos acumula capas de la v0.9 a la v0.15 sin consolidar.</span></li>
+   <li><span>7</span><span>Los nombres internos siguen siendo los de Koru Collage: el formato de proyecto y el respaldo se identifican como «collage». Designer es el nombre visible.</span></li>
+  </ul>
+  <h3 style="margin-top:36px">Verificación</h3>
+  <p class="body-2">Durante el desarrollo de v0.15 quedó registrado: sin fallos de accesibilidad de axe-core en las cuatro vistas, el diagnóstico interno de Designer en 88 de 88, compresión en los tres formatos, un GIF real de 15 cuadros y los dos puentes probados de punta a punta. Para este caso se probó además el archivo único abierto con doble clic y con la red bloqueada: abre cada módulo con <code>#ver=</code>, no hace ninguna petición de red, y el recorrido Designer → GIF Maker → Compresor → Logic entrega un GIF válido y un lote comprimido.</p>
+ </div>
+</div></section>
+
+<section id="sigue"><div class="wrap sec">
+ <div class="sec-label"><span>08</span>Dónde quedó y qué sigue</div>
+ <div>
+  <h2>v0.15, en beta</h2>
+  <p>Halo quedó en la versión 0.15, publicada en privado. Es la herramienta más completa de KSVT, y decidí no crear más productos de la suite para pulir los que ya existen. El repositorio público de Halo todavía no existe, y los repositorios sueltos de GIF Maker y el Compresor no se actualizaron con la piel Halo.</p>
+  <table class="table">
+   <thead><tr><th>Sigue</th><th>Estado</th></tr></thead>
+   <tbody>
+    <tr><td>Prueba de uso real durante varios días y registro de fricciones</td><td>Planeada</td></tr>
+    <tr><td>Revisión profunda de Logic y textos para el resto de efectos</td><td>En pausa</td></tr>
+    <tr><td>Evaluar Designer como plugin de Figma, Illustrator o Photoshop</td><td>En análisis</td></tr>
+    <tr><td>Videos para redes mostrando Halo en uso</td><td>Planeados</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+ <span>KSVT Halo · Koru Studio · 2026</span>
+ <span><a href="versiones/ksvt-halo.html">Abrir Halo</a> · <a href="versiones/sistema-atomico.html">Sistema atómico</a> · <a href="ksvt-halo-estrategia.pdf">Estrategia (PDF)</a></span>
+</div></footer>
+<script>/* Koru: modo incrustado. #ver=vista muestra una pantalla; #solo=selector deja solo esa sección y avisa su alto a la página que lo contiene */
+(function(){var p=new URLSearchParams(decodeURIComponent(location.hash.slice(1)));if(!p.toString())return;
+var de=document.documentElement;de.style.scrollBehavior='auto';
+var EL=null;function alto(){try{var h=EL?Math.ceil(EL.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(document.body).paddingBottom)||0)):de.scrollHeight;parent.postMessage({koruAlto:h},'*')}catch(e){}}
+function go(){var v=p.get('ver');
+ if(v){try{if(v==='detalle')abrir(+(p.get('n')||0));else if(v==='categorias')abrirCategorias();else if(v!=='lista')ir(v)}catch(e){}setTimeout(function(){scrollTo(0,0)},300)}
+ var s=p.get('solo');if(s){var els=s.split(',').map(function(q){return document.getElementById(q)||document.querySelector(q)}).filter(Boolean);if(els.length){EL=els[els.length-1];var keep=new Set();els.forEach(function(e){var n=e;while(n&&n!==document.body){keep.add(n);n=n.parentElement}});keep.forEach(function(n){var pa=n.parentElement;if(pa)[].forEach.call(pa.children,function(c){if(!keep.has(c)&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')c.style.display='none'})});
+  if(p.has('pad'))document.body.style.padding=p.get('pad')+'px';if(p.has('fondo')){var f='#'+p.get('fondo'),t='#'+(p.get('texto')||'EEF1F4'),u='#'+(p.get('sub')||'9AA3AE'),l='#'+(p.get('linea')||'262C33');var st=document.createElement('style');st.textContent='html,body,.app,main{background:'+f+'!important}.ds-nivel{border-top:0!important}.ds-cab h2{color:'+t+'}.ds-cab p{color:'+u+'}';document.head.appendChild(st)}alto();new ResizeObserver(alto).observe(document.body);setTimeout(alto,600);setTimeout(alto,1500)}}}
+if(document.readyState==='complete')setTimeout(go,60);else addEventListener('load',function(){setTimeout(go,60)})})();</script>
+</body>
+</html>

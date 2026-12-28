@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alludas.Online / Negocios — caso</title>
+<meta name="claude:search" content="Caso de portafolio de diseño de producto: un directorio móvil donde negocios afectados publican lo que ofrecen o lo que necesitan y se contactan por WhatsApp. Cuenta el contexto, las decisiones y la evolución del diseño, con cada versión del prototipo navegable dentro de un marco de celular. Estudio de caso UX/UI con historial de versiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F7FA,#0E1114);--card:light-dark(#fff,#171B20);--ink:light-dark(#101418,#EEF1F4);
+  --sub:light-dark(#5C6470,#9AA3AE);--line:light-dark(#E4E8EC,#262C33);
+  --lima:#D0F5A2;--salvia:#FFDFB0;--verde:#88FF1F;--azul:#2F4BE8;--tinta:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.06;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+p{margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.k{color:var(--sub);font-weight:600;font-size:15px;margin-bottom:14px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.phone{width:min(100%,390px);aspect-ratio:390/800;border-radius:44px;padding:10px;background:#101418;box-shadow:0 30px 80px rgba(16,20,24,.25)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--lima);color:var(--tinta);padding:clamp(28px,5vw,56px) 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:end}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em;font-size:17px;margin-bottom:clamp(32px,6vw,72px)}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--verde);display:grid;place-items:center}
+.brand span{font-weight:500;opacity:.6}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;max-width:14ch}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin-top:22px;color:#2A3038}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:36px 0 clamp(36px,5vw,64px);max-width:560px}
+.meta b{display:block;font-size:13.5px;font-weight:600;opacity:.6}
+.meta span{font-weight:600;font-size:15.5px;line-height:1.35;display:block}
+.hero .phone{justify-self:center;margin-bottom:-120px;max-width:360px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.hero .phone{margin-bottom:-90px;max-width:320px}}
+</style>
+<header class="hero">
+  <div class="w">
+    <div>
+      <div class="brand"><i><svg viewBox="0 0 100 100" width="27" height="27"><mask id="m"><rect width="100" height="100" fill="#fff"/><text x="50" y="40" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk" font-weight="700" font-size="37" letter-spacing="-1.5">AO</text></mask><path d="M50 95C50 95 84 55 84 38A34 34 0 1 0 16 38C16 55 50 95 50 95Z" fill="#101418" mask="url(#m)"/></svg></i>Alludas.Online<span>/Negocios</span></div>
+      <h1>Un tablón para que los negocios de Pereira se vuelvan a encontrar</h1>
+      <p class="lead">Directorio móvil para comerciantes, maestros de obra y proveedores afectados por el terremoto del 10 de agosto de 2026. Publicas lo que ofreces o lo que necesitas, y te escriben por WhatsApp.</p>
+      <div class="meta">
+        <div><b>Rol</b><span>Dirección de producto y diseño UX/UI</span></div>
+        <div><b>Estudio</b><span>Koru Studio, en alianza con Alludas Online</span></div>
+        <div><b>Tiempo</b><span>Agosto de 2026 · primer prototipo seis días después del sismo</span></div>
+        <div><b>Entregable</b><span>Prototipo funcional de 15 pantallas, sistema de diseño y handoff</span></div>
+      </div>
+    </div>
+    <div class="phone"></div>
+  </div>
+</header>
+
+<style>
+.ctx{padding-top:clamp(150px,16vw,200px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+.two p+p{margin-top:16px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.who span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="ctx">
+  <div class="w">
+    <p class="k">Contexto</p>
+    <h2>Después del sismo, lo que sobrevivió quedó disperso</h2>
+    <div class="two">
+      <div>
+        <p>El terremoto de magnitud 7,4 del 10 de agosto de 2026 dejó a cientos de negocios del Eje Cafetero sin local, sin proveedores o sin clientes. La oferta y la demanda seguían ahí: bodegas con espacio libre, maestros de obra disponibles, distribuidoras dispuestas a vender a costo, panaderos sin trabajo. Lo que faltaba era un lugar donde cruzarse.</p>
+        <p>Ese lugar existía a medias en grupos de WhatsApp por barrio: rápidos, pero sin orden, sin filtros y llenos de estafas.</p>
+      </div>
+      <div>
+        <p><b>Para quién.</b> Personas de 25 a 60 años, en celulares Android de gama media, con red inestable y bajo estrés. Gente que lee al sol, en pantallas rayadas, con las manos ocupadas.</p>
+        <p><b>Para qué.</b> Que alguien encuentre una coincidencia o publique un aviso en menos de sesenta segundos, y que la conversación siga donde esa gente ya vive: WhatsApp.</p>
+        <div class="who"><span>Perdió su local</span><span>Está creando algo nuevo</span><span>Necesita vender</span><span>Puede contratar</span><span>Proveedor con buen precio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dec{background:var(--tinta);color:#EEF1F4}
+.dec .k{color:#9AA3AE}
+.big{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin:44px 0 56px}
+.big .col{display:flex;flex-wrap:wrap;gap:8px}
+.big .col span{border:1.5px solid #3A424C;border-radius:999px;padding:9px 15px;font-weight:600;font-size:15px}
+.big .arrow{font-size:38px;color:var(--verde)}
+.big .two-v{display:flex;gap:10px;flex-wrap:wrap}
+.big .two-v b{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;border-radius:22px;padding:18px 26px;color:var(--tinta)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.grid div{background:#1A1F25;border-radius:24px;padding:22px}
+.grid h3{font-size:20px;margin-bottom:10px;letter-spacing:-.02em}
+.grid p{color:#B7C0CA;font-size:15.5px}
+@media(max-width:760px){.big{grid-template-columns:1fr}.big .arrow{transform:rotate(90deg);justify-self:start}}
+</style>
+<section class="dec">
+  <div class="w">
+    <p class="k">La decisión central</p>
+    <h2>Cinco perfiles se volvieron dos verbos</h2>
+    <div class="big">
+      <div class="col"><span>Perdió su local</span><span>Crea algo nuevo</span><span>Vende</span><span>Contrata</span><span>Provee insumos</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="two-v"><b style="background:var(--lima)">Ofrece</b><b style="background:var(--salvia)">Necesita</b></div>
+    </div>
+    <p style="max-width:66ch;color:#C9D0D8;margin-bottom:40px">El brief traía cinco tipos de usuario. Modelados como perfiles, eran cinco registros y una persona en crisis preguntándose «¿yo cuál soy?». Reducidos a un verbo más una categoría, todo el producto quedó en una sola entidad —el aviso— y el formulario cupo en una pantalla. Esa decisión no cambió en ninguna versión.</p>
+    <div class="grid" id="decis"></div>
+  </div>
+</section>
+
+<style>
+.evo .bars{display:grid;gap:10px;margin:36px 0 48px;max-width:760px}
+.bar{display:grid;grid-template-columns:84px minmax(0,1fr) 120px;gap:14px;align-items:center;font-weight:600;font-size:15px}
+.bar i{display:block;height:28px;border-radius:999px;background:var(--line)}
+.bar i b{display:block;height:100%;border-radius:999px;background:var(--ink)}
+.bar small{color:var(--sub);font-weight:500;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:28px;align-items:start}
+.stage .phone{width:min(86vw,370px)}
+.gap{width:min(86vw,370px);aspect-ratio:390/800;border-radius:44px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:34px;color:var(--sub);font-weight:600}
+.info h3{font-size:clamp(26px,3vw,36px)}
+.info .when{color:var(--sub);font-weight:600;margin:10px 0 20px}
+.info ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.info li{background:var(--card);border-radius:18px;padding:14px 16px;border:1.5px solid var(--line)}
+.info li b{display:block;margin-bottom:2px}
+.info .open{display:inline-flex;margin-top:22px;font-weight:600;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:12px 20px}
+.desk{margin-top:44px}
+.desk .scr{border-radius:18px;overflow:hidden;border:10px solid #101418;background:#101418;box-shadow:0 24px 60px rgba(16,20,24,.2)}
+.desk .vp{position:relative;width:100%;overflow:hidden}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
+@media(max-width:860px){.stage{grid-template-columns:1fr;justify-items:center}.info{justify-self:stretch}}
+</style>
+<section class="evo" id="evolucion">
+  <div class="w">
+    <p class="k">Evolución</p>
+    <h2>De cuatro pantallas a un producto con sistema propio</h2>
+    <div class="bars" id="bars"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="stage">
+      <div id="frame"></div>
+      <div class="info" id="info"></div>
+    </div>
+    <div class="desk" id="desk" hidden>
+      <p class="k" style="margin-bottom:12px">La misma V4 en escritorio, 1440 px — una sola hoja de estilos, la capa responsive solo toca layout</p>
+      <div class="scr"><div class="vp" id="vp"><iframe id="deskf" title="Prototipo actual en escritorio" loading="lazy"></iframe></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sys{background:var(--card);border-block:1.5px solid var(--line)}
+.lad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:36px 0 28px}
+.lad a{display:block;text-decoration:none;border-radius:20px;padding:16px;background:var(--bg);border:1.5px solid var(--line);min-height:44px}
+.lad b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1}
+.lad span{display:block;font-weight:700;margin-top:10px}
+.lad small{display:block;color:var(--sub);font-size:13.5px;line-height:1.4;margin-top:4px}
+.sysf{border-radius:28px;overflow:hidden;border:1.5px solid var(--line);background:#F5F7FA}
+.sysf iframe{display:block;width:100%;height:1600px;border:0}
+@media(max-width:860px){.lad{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.lad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sys" id="sistema">
+  <div class="w">
+    <p class="k">Sistema de diseño · diseño atómico</p>
+    <h2>Un sistema construido de tokens hacia arriba</h2>
+    <p style="max-width:66ch;margin-top:18px;color:var(--sub)">El enfoque desde el inicio fue atómico: primero las decisiones (tokens), después las piezas mínimas, y solo al final las pantallas. Por eso las quince pantallas salen de tres plantillas y la versión de escritorio no redefine un solo color, tipo ni radio. Todo lo que ves abajo está hecho con la hoja de estilos real del producto, y los valores se leen de los tokens en vivo.</p>
+    <nav class="lad" id="lad" aria-label="Niveles del sistema"></nav>
+    <div class="sysf"><iframe id="sysf" data-src="sistema-atomico.html" title="Sistema de diseño atómico de Alludas.Online / Negocios" loading="lazy"></iframe></div>
+    <p style="margin-top:14px"><a href="sistema-atomico.html" target="_blank" rel="noopener" style="font-weight:600">Abrir el sistema a pantalla completa</a></p>
+  </div>
+</section>
+
+<style>
+.now .two{margin-top:40px}
+.list{display:grid;gap:10px}
+.list div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.list b{display:block}
+.list span{color:var(--sub);font-size:15px}
+.tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin-bottom:12px}
+</style>
+<section class="now">
+  <div class="w">
+    <p class="k">Dónde quedó</p>
+    <h2>Prototipo listo para backend; los riesgos están nombrados</h2>
+    <div class="two">
+      <div>
+        <span class="tag" style="background:var(--lima);color:var(--tinta)">Funciona de verdad</span>
+        <div class="list" id="ok"></div>
+        <span class="tag" style="background:var(--salvia);color:var(--tinta);margin-top:24px">Simulado</span>
+        <div class="list"><div><b>Sin base de datos</b><span>Nada persiste al recargar; no hay envío real de enlaces de acceso, moderación ni búsqueda por texto.</span></div></div>
+      </div>
+      <div>
+        <span class="tag" style="background:var(--ink);color:var(--bg)">Riesgos abiertos</span>
+        <div class="list" id="risk"></div>
+      </div>
+    </div>
+    <p style="margin-top:48px;color:var(--sub);font-size:14px;max-width:70ch">Los avisos, nombres y teléfonos que aparecen en los prototipos son datos de muestra. Las métricas de la V4 arrancan en cero a propósito: ninguna cifra en pantalla está inventada.</p>
+  </div>
+</section>
+
+<script>const SOLO=/[#&]solo=/.test(location.hash);if(!SOLO)addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("sysf");if(f)f.src=f.dataset.src});
+
+{
+const D=[
+ ["Un directorio, no un marketplace","Sin chat interno, sin pagos, sin reputación. Un tablón público con un solo canal de contacto evita el arranque en frío de un marketplace."],
+ ["WhatsApp como única acción","Cada tarjeta tiene un botón: escribir por WhatsApp, con el mensaje ya redactado. Dos taps desde ver el aviso hasta estar conversando."],
+ ["Dictado por voz como camino principal","El campo de descripción se puede hablar en español colombiano. Es el campo que más abandono iba a causar."],
+ ["El color es información","Lima ofrece, arena necesita. La categoría lleva su propio matiz, nunca como fondo de tarjeta. Se distingue sin leer."],
+ ["Sin contraseña","Ver es libre; escribir y publicar piden un correo, que es la cuenta. El número es solo el canal de contacto: se puede cambiar sin perder los avisos."],
+ ["Confianza desde el primer día","Guía de cinco señales de estafa, reporte en cada aviso, sello Verificado con revisión humana y nunca se pide dirección, cédula ni datos bancarios."],
+ ["Cálido, no lastimero","La primera versión gritaba emergencia. La interfaz final comunica actividad: alguien que la abre durante meses no necesita que le recuerden el desastre."],
+ ["Cero métricas inventadas","Los contadores parten de cero y solo suben cuando alguien marca «Ya lo logré». La conexión lograda es la métrica que importa."]
+];
+document.getElementById("decis").innerHTML=D.map(([t,p])=>`<div><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+const V=[
+ {id:"v1",tab:"V1 · Letrero de reja",file:"v1-letrero-de-reja.html",n:4,
+  when:"Agosto de 2026 · seis días después del sismo · 4 pantallas",
+  intro:"La apuesta de arquitectura, sin refinamiento visual. La referencia fue el letrero pintado a mano en la reja: «Seguimos atendiendo». Fondo concreto, Archivo Black para etiquetas, IBM Plex Sans para leer. Negro = ofrecen, ámbar = necesitan, y el acento de toda la pantalla cambia con el verbo.",
+  pts:[["Lo que sobrevivió","Dos verbos, WhatsApp como único canal y dictado por voz. Nunca cambiaron."],["Lo que se descartó","La estética de urgencia y las cifras de ejemplo escritas a mano («1.284 conexiones»)."]]},
+ {id:"v2",tab:"V2 · Primer sistema",file:"v2-primer-sistema.html",n:5,
+  when:"Agosto de 2026 · a partir de referencias visuales de Koru · 5 pantallas",
+  intro:"Primer sistema de diseño a partir de tres referencias: bloques de color a sangre con radios generosos, grotesca de tracking negativo y monoespaciada para metadatos. Aparece «Nadie vuelve a empezar solo» y la hoja del sistema vive dentro de la app (botón ⓘ).",
+  pts:[["Decisión","La tarjeta entera se pintaba lima u salvia según el verbo, y se agregó el segmento «Todos»."],["Problema que resolvió","El verde de WhatsApp peleaba con la lima: el botón pasó a píldora negra con el glifo verde."]]},
+ {id:"v3",tab:"V2.x → V3 · Iteración",file:null,n:15,
+  when:"Agosto de 2026 · decenas de iteraciones por capturas",
+  intro:"La etapa larga: de cinco pantallas a quince. Estos archivos intermedios quedaron en la conversación de trabajo y no se conservaron como entregables; todo lo que se construyó aquí está dentro de la V4.",
+  pts:[["Producto","Mis avisos con ciclo de vida (activo, vence, logrado, vencido), Ajustes con perfil editable, verificación, reportes, guía antiestafas, recuperación por correo, selector de municipio y validación de cuatro formularios."],["Sistema","La tarjeta se volvió blanca y el color pasó a la pastilla de categoría: diez matices regenerados en OKLCH. Se eliminó DM Mono y quedó una sola familia."],["Movimiento y marca","Tres duraciones y dos curvas, transiciones con la API nativa de vistas, avisos flotantes en vez de alert() y la marca Alludas.Online con el logotipo AO."]]},
+ {id:"v4",tab:"V4 · Alludas.Online / Negocios",file:"v4-alludas-negocios.html",n:15,
+  when:"Agosto de 2026 · versión vigente · 15 pantallas + capa responsive",
+  intro:"La versión que se entregó a la alianza con Alludas Online. Responsive de móvil a 8K sin redefinir un solo color, tipo ni radio. Se partió en tres archivos con un script de auditoría que revisa contraste, colisiones de CSS e invariantes del sistema después de cada cambio.",
+  pts:[["Pruébalo","Filtra por verbo, categoría y municipio; abre un aviso; ve a Mis avisos y marca «Ya lo logré»; revisa Ajustes → Sistema de diseño."],["Handoff","Modelo de datos, máquina de estados del aviso, endpoints, tokens DTCG para Figma y un CLAUDE.md con las reglas que no se rompen."]]}
+];
+document.getElementById("bars").innerHTML=V.map(v=>`<div class="bar"><span>${v.id.toUpperCase()}</span><i><b style="width:${v.n/15*100}%"></b></i><small>${v.n} pantallas</small></div>`).join("");
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=V.map(v=>`<button role="tab" id="t-${v.id}" data-id="${v.id}">${v.tab}</button>`).join("");
+const frame=document.getElementById("frame"),info=document.getElementById("info"),desk=document.getElementById("desk"),deskf=document.getElementById("deskf"),vp=document.getElementById("vp");
+function show(id,scroll){
+  const v=V.find(x=>x.id===id)||V[3];
+  for(const b of tabs.children)b.setAttribute("aria-selected",b.dataset.id===v.id);
+  frame.innerHTML=v.file?`<div class="phone"><iframe ${SOLO?'':`src="${v.file}"`} title="${v.tab}"></iframe></div>`:`<div class="gap">Esta etapa no se conservó como archivo. Su resultado está completo en la V4.</div>`;
+  info.innerHTML=`<h3>${v.tab}</h3><p class="when">${v.when}</p><p>${v.intro}</p><ul>${v.pts.map(([b,s])=>`<li><b>${b}</b>${s}</li>`).join("")}</ul>${v.file?`<a class="open" href="${v.file}" target="_blank" rel="noopener">Abrir a pantalla completa</a>`:""}`;
+  desk.hidden=v.id!=="v4";
+  
+  fit();
+  if(scroll)document.getElementById("evolucion").scrollIntoView({behavior:"smooth"});
+}
+function fit(){const w=vp.clientWidth;if(!w)return;const s=w/1440;deskf.style.transform=`scale(${s})`;vp.style.height=900*s+"px"}
+const ro=new ResizeObserver(fit);ro.observe(vp);
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.id);show(b.dataset.id)});
+tabs.addEventListener("keydown",e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=V.findIndex(v=>v.id===document.querySelector("[aria-selected=true]").dataset.id);const n=V[(i+(e.key==="ArrowRight"?1:3))%4].id;history.replaceState(null,"","#"+n);show(n);document.getElementById("t-"+n).focus()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(V.some(v=>v.id===h))show(h,true)});
+{const h=location.hash.slice(1);show(V.some(v=>v.id===h)?h:"v4",V.some(v=>v.id===h))}
+
+
+const L=[["0","Tokens","Color, tipo, forma y tiempo"],["1","Átomos","Botón, chip, campo, sello"],["2","Moléculas","Segmentado, filtro, fila, cifra"],["3","Organismos","Tarjeta, hoja, navegación"],["4","Plantillas","Directorio, formulario, lectura"],["5","Páginas","Las 15 pantallas de la V4"]];
+const sf=document.getElementById("sysf");
+document.getElementById("lad").innerHTML=L.map(([n,t,d])=>`<a href="#sistema" data-n="n${n}"><b>${n}</b><span>${t}</span><small>${d}</small></a>`).join("");
+document.getElementById("lad").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;try{const el=sf.contentDocument.getElementById(a.dataset.n);if(el){e.preventDefault();scrollTo({top:sf.getBoundingClientRect().top+scrollY+el.offsetTop-24,behavior:"smooth"})}}catch{}});
+function alto(){try{const d=sf.contentDocument;if(d&&d.body)sf.style.height=d.documentElement.scrollHeight+"px"}catch{}}
+sf.addEventListener("load",()=>{alto();try{new ResizeObserver(alto).observe(sf.contentDocument.body)}catch{}});
+
+if(document.getElementById("sw"))document.getElementById("sw").innerHTML=["#F5F7FA","#FFFFFF","#101418","#6C7480","#D0F5A2","#FFDFB0","#2F4BE8","#88FF1F"].map(c=>`<i style="background:${c}" title="${c}"></i>`).join("");
+const C=[["Espacio","#6658A7","#F2F0FF"],["Insumos","#7C6400","#F8F3DE"],["Equipos","#007B76","#DEF9F7"],["Mano de obra","#A0473A","#FFECE7"],["Servicios","#854C91","#FBEDFF"],["Transporte","#006DA4","#E2F6FF"],["Empleo","#007B4D","#E3F9EC"],["Productos","#984570","#FFEBF5"],["Voluntariado","#656E00","#F1F5E0"],["Centros de acopio","#007692","#DEF8FE"]];
+if(document.getElementById("cats"))document.getElementById("cats").innerHTML=C.map(([n,c,t])=>`<span style="color:${c};background:${t}">${n}</span>`).join("");
+
+document.getElementById("ok").innerHTML=[["Filtros","Por verbo, categoría y municipio, con conteo en vivo"],["Contacto real","Enlaces wa.me con el mensaje ya redactado"],["Formularios","Dictado es-CO, fotos comprimidas en el navegador y validación con contador de pendientes"],["Ciclo de vida","Activo, por vencer, logrado y vencido, con celebración al lograrlo"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("risk").innerHTML=[["Liquidez","El día del lanzamiento hay cero avisos: hay que sembrar entre 50 y 100 a mano."],["El competidor real","El grupo de WhatsApp que ya existe en cada barrio."],["La ventana de tiempo","La fase aguda de la emergencia se cierra en semanas."],["Fricción del correo","Pedir correo cuesta en un mercado que vive en WhatsApp."]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+}
+</script>
+<script>/* Koru: modo incrustado. #ver=vista muestra una pantalla; #solo=selector deja solo esa sección y avisa su alto a la página que lo contiene */
+(function(){var p=new URLSearchParams(decodeURIComponent(location.hash.slice(1)));if(!p.toString())return;
+var de=document.documentElement;de.style.scrollBehavior='auto';
+var EL=null;function alto(){try{var h=EL?Math.ceil(EL.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(document.body).paddingBottom)||0)):de.scrollHeight;parent.postMessage({koruAlto:h},'*')}catch(e){}}
+function go(){var v=p.get('ver');
+ if(v){try{if(v==='detalle')abrir(+(p.get('n')||0));else if(v==='categorias')abrirCategorias();else if(v!=='lista')ir(v)}catch(e){}setTimeout(function(){scrollTo(0,0)},300)}
+ var s=p.get('solo');if(s){var els=s.split(',').map(function(q){return document.getElementById(q)||document.querySelector(q)}).filter(Boolean);if(els.length){EL=els[els.length-1];var keep=new Set();els.forEach(function(e){var n=e;while(n&&n!==document.body){keep.add(n);n=n.parentElement}});keep.forEach(function(n){var pa=n.parentElement;if(pa)[].forEach.call(pa.children,function(c){if(!keep.has(c)&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')c.style.display='none'})});
+  if(p.has('pad'))document.body.style.padding=p.get('pad')+'px';if(p.has('fondo')){var f='#'+p.get('fondo'),t='#'+(p.get('texto')||'EEF1F4'),u='#'+(p.get('sub')||'9AA3AE'),l='#'+(p.get('linea')||'262C33');var st=document.createElement('style');st.textContent='html,body,.app,main{background:'+f+'!important}.ds-nivel{border-top:0!important}.ds-cab h2{color:'+t+'}.ds-cab p{color:'+u+'}';document.head.appendChild(st)}alto();new ResizeObserver(alto).observe(document.body);setTimeout(alto,600);setTimeout(alto,1500)}}}
+if(document.readyState==='complete')setTimeout(go,60);else addEventListener('load',function(){setTimeout(go,60)})})();</script>
+</body>
+</html>
